@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Chat App</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+    <div class="chat-container">
+        <div class="login-screen" id="loginScreen">
+            <div class="login-form">
+                <h2>Join Chat</h2>
+                <input type="text" id="usernameInput" placeholder="Enter your username" maxlength="20">
+                <input type="text" id="roomInput" placeholder="Room name (optional)" maxlength="20">
+                <div class="server-config">
+                    <label for="serverInput">Backend Server URL:</label>
+                    <input type="text" id="serverInput" value="http://localhost:5000" placeholder="http://your-ip:5000">
+                </div>
+                <button onclick="joinChat()">Join Chat</button>
+                <p class="note">Note: Make sure your backend server is running</p>
+            </div>
+        </div>
+
+        <div class="chat-screen" id="chatScreen" style="display: none;">
+            <div class="chat-header">
+                <h3 id="roomName">General Chat</h3>
+                <span id="onlineUsers">0 online</span>
+            </div>
+            
+            <div class="users-sidebar" id="usersSidebar">
+                <h4>Online Users</h4>
+                <ul id="usersList"></ul>
+            </div>
+            
+            <div class="chat-main">
+                <div class="messages-container" id="messagesContainer"></div>
+                
+                <div class="typing-indicator" id="typingIndicator"></div>
+                
+                <div class="message-input">
+                    <input type="text" id="messageInput" placeholder="Type a message..." maxlength="500" 
+                           onkeypress="handleKeyPress(event)">
+                    <button onclick="sendMessage()">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
